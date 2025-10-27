@@ -1,0 +1,52 @@
+<!doctype html>
+
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Professional Dice Game - RollDice</title>
+  <style>
+    :root{
+      --bg:#1a1a2e;
+      --card:#162447;
+      --accent:#e94560;
+      --text:#f0f0f0;
+      --shadow:rgba(0,0,0,0.6);
+    }
+    html,body{height:100%;margin:0;font-family:Arial, sans-serif;background:linear-gradient(135deg,#1a1a2e,#0f0f2e);display:flex;align-items:center;justify-content:center;color:var(--text)}
+    .game-container{width:350px;padding:20px;border-radius:20px;background:var(--card);box-shadow:0 8px 30px var(--shadow);display:flex;flex-direction:column;align-items:center}
+    h1{margin-bottom:10px;font-size:24px;color:var(--accent);text-align:center}
+    .dice{width:120px;height:120px;background:#fff;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:48px;font-weight:bold;box-shadow:0 8px 20px var(--shadow);margin:20px 0;transition: transform 0.8s ease-in-out;}
+    button{padding:12px 24px;font-size:16px;border:none;border-radius:12px;background:var(--accent);color:#fff;font-weight:bold;cursor:pointer;transition:transform 0.2s;}
+    button:hover{transform:scale(1.05)}
+    .result{margin-top:15px;font-size:18px;text-align:center}
+  </style>
+</head>
+<body>
+  <div class="game-container">
+    <h1>RollDice 🎲</h1>
+    <div class="dice" id="dice">?</div>
+    <button id="rollBtn">Start / Roll Dice</button>
+    <div class="result" id="result">Press the button to see your luck!</div>
+  </div>  <script>
+    const diceEl = document.getElementById('dice');
+    const rollBtn = document.getElementById('rollBtn');
+    const resultEl = document.getElementById('result');
+
+    const outcomes = [
+      'Bad Luck 😞',
+      'Average Luck 🙂',
+      'Good Luck 😃',
+      'Great Luck 😎',
+      'Amazing Luck 🤑',
+      'Legendary Luck 🏆'
+    ];
+
+    rollBtn.addEventListener('click', ()=>{
+      const roll = Math.floor(Math.random()*6)+1;
+      diceEl.style.transform = 'rotate('+ (Math.random()*720-360) +'deg)';
+      diceEl.textContent = roll;
+      resultEl.textContent = Your result: ${outcomes[roll-1]};
+    });
+  </script></body>
+</html>
